@@ -460,7 +460,7 @@ ul, ol {
 
 .hero-strip {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   background: #fff;
   border: 1px solid var(--line-soft);
   border-radius: var(--radius-lg);
@@ -477,7 +477,7 @@ ul, ol {
   flex-direction: column;
   gap: 6px;
   height: 100%;
-  padding: 18px clamp(12px, 1.6vw, 20px);
+  padding: 17px clamp(11px, 1.35vw, 17px);
   transition: background-color .15s ease;
 }
 
@@ -486,14 +486,14 @@ ul, ol {
 }
 
 .strip-no {
-  font-size: .78rem;
+  font-size: .76rem;
   font-weight: 800;
   letter-spacing: .08em;
   color: var(--teal);
 }
 
 .strip-name {
-  font-size: .9rem;
+  font-size: .86rem;
   font-weight: 600;
   color: var(--navy);
   line-height: 1.45;
@@ -1346,6 +1346,54 @@ ul, ol {
   text-align: right;
 }
 
+/* ── 제품 06 · 시스템 소개 카드 ─────────────────────────────────────── */
+.product-status {
+  display: inline-block;
+  margin: 0 0 10px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--bg-tint);
+  color: var(--navy-soft);
+  font-size: .74rem;
+  font-weight: 700;
+  letter-spacing: .01em;
+}
+
+.product-figure {
+  margin: 0 0 clamp(22px, 3vw, 34px);
+}
+
+.product-figure-link {
+  display: block;
+  border: 1px solid #e8eef6;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: #fff;
+}
+
+.product-figure img {
+  width: 100%;
+  height: auto;
+}
+
+.product-figure figcaption {
+  margin-top: 10px;
+  font-size: .8rem;
+  color: var(--muted);
+  text-align: right;
+}
+
+.chip-grid--4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.product-cta {
+  margin-top: clamp(20px, 3vw, 28px);
+  padding-top: clamp(18px, 2.4vw, 24px);
+  border-top: 1px solid #eef2f7;
+  text-align: right;
+}
+
 /* ── 인증 ────────────────────────────────────────────────────────────── */
 .section-certs {
   background: var(--bg-soft);
@@ -1716,7 +1764,7 @@ body.no-scroll {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
-  .hero-strip li:nth-child(4) {
+  .hero-strip li:nth-child(3n + 1) {
     border-left: none;
   }
 
@@ -1730,6 +1778,10 @@ body.no-scroll {
 
   .product-body {
     grid-template-columns: 1fr;
+  }
+
+  .chip-grid--4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .spec-block--full .group-grid {
