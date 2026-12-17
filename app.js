@@ -110,4 +110,27 @@
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape" && lb && lb.classList.contains("is-open")) closeLightbox();
   });
+
+  /* ── 자주 묻는 질문 아코디언 ────────────────────────────── */
+  var faqButtons = document.querySelectorAll(".faq-q");
+
+  function setFaq(btn, open) {
+    var item = btn.closest(".faq-item");
+    if (!item) return;
+    item.classList.toggle("is-open", open);
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+
+  Array.prototype.forEach.call(faqButtons, function (btn) {
+    btn.addEventListener("click", function () {
+      var item = btn.closest(".faq-item");
+      if (!item) return;
+      var willOpen = !item.classList.contains("is-open");
+      // 한 번에 하나만 펼친다.
+      Array.prototype.forEach.call(faqButtons, function (other) {
+        if (other !== btn) setFaq(other, false);
+      });
+      setFaq(btn, willOpen);
+    });
+  });
 })();
