@@ -67,4 +67,47 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
   }
+
+  /* ── 인증서 크게 보기 ──────────────────────────────────── */
+  var lb = document.getElementById("lightbox");
+  var lbImg = document.getElementById("lightboxImg");
+  var lbCap = document.getElementById("lightboxCap");
+  var lbClose = lb ? lb.querySelector(".lightbox-close") : null;
+  var lbOpener = null;
+
+  function openLightbox(a) {
+    if (!lb || !lbImg) return;
+    lbImg.src = a.getAttribute("href");
+    lbImg.alt = a.getAttribute("data-lightbox") || "";
+    if (lbCap) lbCap.textContent = a.getAttribute("data-lightbox") || "";
+    lb.classList.add("is-open");
+    document.body.classList.add("no-scroll");
+    lbOpener = a;
+    if (lbClose) lbClose.focus();
+  }
+
+  function closeLightbox() {
+    if (!lb) return;
+    lb.classList.remove("is-open");
+    document.body.classList.remove("no-scroll");
+    if (lbImg) lbImg.removeAttribute("src");
+    if (lbOpener && lbOpener.focus) lbOpener.focus();
+    lbOpener = null;
+  }
+
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest ? e.target.closest("a[data-lightbox]") : null;
+    if (a) {
+      e.preventDefault();
+      openLightbox(a);
+      return;
+    }
+    if (lb && lb.classList.contains("is-open") && e.target === lb) closeLightbox();
+  });
+
+  if (lbClose) lbClose.addEventListener("click", closeLightbox);
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && lb && lb.classList.contains("is-open")) closeLightbox();
+  });
 })();
