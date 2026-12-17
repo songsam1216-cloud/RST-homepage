@@ -1,0 +1,70 @@
+/* 주식회사 알에스티 홈페이지 — 최소 자바스크립트
+   1) 모바일 메뉴 열고 닫기
+   2) 스크롤 시 헤더 그림자
+   3) 맨 위로 버튼
+*/
+(function () {
+  "use strict";
+
+  var header = document.getElementById("siteHeader");
+  var toggle = document.getElementById("navToggle");
+  var nav = document.getElementById("primary-nav");
+  var toTop = document.getElementById("toTop");
+
+  /* ── 모바일 메뉴 ─────────────────────────────────────── */
+  function closeNav() {
+    if (!nav || !toggle) return;
+    nav.classList.remove("is-open");
+    toggle.setAttribute("aria-expanded", "false");
+    toggle.setAttribute("aria-label", "메뉴 열기");
+  }
+
+  if (toggle && nav) {
+    toggle.addEventListener("click", function () {
+      var open = nav.classList.toggle("is-open");
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      toggle.setAttribute("aria-label", open ? "메뉴 닫기" : "메뉴 열기");
+    });
+
+    nav.addEventListener("click", function (e) {
+      if (e.target.closest("a")) closeNav();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") closeNav();
+    });
+
+    document.addEventListener("click", function (e) {
+      if (!nav.contains(e.target) && !toggle.contains(e.target)) closeNav();
+    });
+  }
+
+  /* ── 스크롤 상태 ─────────────────────────────────────── */
+  var ticking = false;
+
+  function onScroll() {
+    var y = window.pageYOffset || document.documentElement.scrollTop;
+    if (header) header.classList.toggle("is-scrolled", y > 8);
+    if (toTop) toTop.classList.toggle("is-visible", y > 720);
+    ticking = false;
+  }
+
+  window.addEventListener(
+    "scroll",
+    function () {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(onScroll);
+      }
+    },
+    { passive: true }
+  );
+  onScroll();
+
+  /* ── 맨 위로 ─────────────────────────────────────────── */
+  if (toTop) {
+    toTop.addEventListener("click", function () {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
+})();
