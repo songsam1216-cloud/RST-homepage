@@ -67,7 +67,7 @@ a {
   text-decoration: none;
 }
 
-h1, h2, h3, h4 {
+h1, h2, h3, h4, h5 {
   margin: 0;
   color: var(--navy);
   line-height: 1.28;
@@ -1027,7 +1027,21 @@ ul, ol {
   max-width: 560px;
 }
 
-/* ── 공원 표지판 ──────────────────────────────────────────────────────── */
+/* ── 제품 05 · 공원 안내 표지판 예시 ──────────────────────────────────── */
+.park-signs {
+  margin-top: clamp(24px, 3vw, 36px);
+  padding-top: clamp(20px, 2.6vw, 30px);
+  border-top: 1px solid #eef2f7;
+}
+
+.park-signs-lead {
+  margin: -4px 0 clamp(18px, 2.4vw, 26px);
+  max-width: 880px;
+  font-size: .94rem;
+  line-height: 1.75;
+  color: var(--ink-2);
+}
+
 .sign-grid {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -1084,22 +1098,10 @@ ul, ol {
   border: 1px solid var(--line-soft);
 }
 
-.signs-feature-map figcaption,
-.signs-case figcaption {
+.signs-feature-map figcaption {
   margin-top: 10px;
   font-size: .82rem;
   color: var(--muted);
-}
-
-.signs-case {
-  margin: 26px 0 0;
-}
-
-.signs-case img {
-  width: 100%;
-  max-width: 520px;
-  border-radius: var(--radius);
-  border: 1px solid var(--line-soft);
 }
 
 /* ── 문의 ─────────────────────────────────────────────────────────────── */
