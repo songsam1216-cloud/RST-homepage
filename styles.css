@@ -299,6 +299,7 @@ ul, ol {
   font-size: .95rem;
   font-weight: 600;
   color: var(--ink-2);
+  white-space: nowrap;
   transition: color .15s ease;
 }
 
@@ -357,6 +358,7 @@ ul, ol {
   font-weight: 600;
   line-height: inherit;
   color: var(--ink-2);
+  white-space: nowrap;
   cursor: pointer;
   transition: color .15s ease;
 }
@@ -1908,6 +1910,13 @@ body.no-scroll {
 }
 
 /* ══ 태블릿 ══════════════════════════════════════════════════════════════ */
+/* 901~980px: 메뉴 항목이 늘어도 한 줄에 들어가도록 간격을 좁힌다 */
+@media (min-width: 901px) and (max-width: 980px) {
+  .primary-nav ul {
+    gap: 12px;
+  }
+}
+
 @media (max-width: 1024px) {
   .about-grid {
     grid-template-columns: 1fr;
