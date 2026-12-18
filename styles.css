@@ -29,7 +29,7 @@
   --font: "Pretendard", "Noto Sans CJK KR", "Noto Sans KR", "Apple SD Gothic Neo",
     "Malgun Gothic", "맑은 고딕", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --container: 1160px;
-  --header-h: 76px;
+  --header-h: 88px;
 }
 
 *,
@@ -258,7 +258,7 @@ ul, ol {
 
 .brand-logo {
   width: auto;
-  height: 44px;
+  height: 66px;
 }
 
 .brand-text {
@@ -270,18 +270,20 @@ ul, ol {
 }
 
 .brand-ko {
-  font-size: 1.02rem;
+  font-size: 1.53rem;
   font-weight: 800;
   color: var(--navy);
   letter-spacing: -.01em;
+  white-space: nowrap;
 }
 
 .brand-en {
-  font-size: .68rem;
+  font-size: 1.02rem;
   font-weight: 600;
   letter-spacing: .12em;
   text-transform: uppercase;
   color: var(--muted);
+  white-space: nowrap;
 }
 
 .primary-nav ul {
@@ -1837,7 +1839,19 @@ body.no-scroll {
 /* ══ 모바일 ══════════════════════════════════════════════════════════════ */
 @media (max-width: 900px) {
   :root {
-    --header-h: 66px;
+    --header-h: 74px;
+  }
+
+  .header-inner {
+    gap: 12px;
+  }
+
+  .brand {
+    gap: 10px;
+  }
+
+  .brand-text {
+    padding-left: 10px;
   }
 
   .nav-toggle {
@@ -1889,11 +1903,16 @@ body.no-scroll {
   }
 
   .brand-logo {
-    height: 38px;
+    height: 57px;
   }
 
   .brand-ko {
-    font-size: .95rem;
+    font-size: 1.425rem;
+  }
+
+  .brand-en {
+    font-size: 1.02rem;
+    letter-spacing: .08em;
   }
 
   .hero {
@@ -2071,6 +2090,49 @@ body.no-scroll {
 
   .shot-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* 아주 좁은 화면(360px 등)에서도 헤더 로고·회사명과 메뉴 버튼이 겹치지 않게 */
+@media (max-width: 380px) {
+  .header-inner {
+    gap: 8px;
+  }
+
+  .brand {
+    gap: 8px;
+  }
+
+  .brand-text {
+    padding-left: 8px;
+  }
+
+  .brand-logo {
+    height: 54px;
+  }
+
+  .brand-ko {
+    font-size: 1.34rem;
+  }
+
+  .brand-en {
+    font-size: .95rem;
+    letter-spacing: .04em;
+  }
+}
+
+/* 340px 이하 초소형 화면 */
+@media (max-width: 340px) {
+  .brand-logo {
+    height: 48px;
+  }
+
+  .brand-ko {
+    font-size: 1.18rem;
+  }
+
+  .brand-en {
+    font-size: .85rem;
   }
 }
 
