@@ -17,6 +17,7 @@
     nav.classList.remove("is-open");
     toggle.setAttribute("aria-expanded", "false");
     toggle.setAttribute("aria-label", "메뉴 열기");
+    closeSubs(null);
   }
 
   if (toggle && nav) {
@@ -39,7 +40,7 @@
     });
   }
 
-  /* ── 상단 드롭다운 메뉴 (기업 정보) ────────────────────── */
+  /* ── 상단 드롭다운 메뉴 (기업 정보·제품) ────────────────── */
   var subItems = document.querySelectorAll(".primary-nav .has-submenu");
   var desktopHover = window.matchMedia
     ? window.matchMedia("(min-width: 901px) and (hover: hover)")
@@ -75,9 +76,12 @@
       setSub(item, willOpen);
     });
 
-    // 데스크톱: 마우스를 올리면 열고 내리면 닫는다
+    // 데스크톱: 마우스를 올리면 열고 내리면 닫는다 (다른 드롭다운은 닫아 하나만 연다)
     item.addEventListener("mouseenter", function () {
-      if (desktopHover && desktopHover.matches) setSub(item, true);
+      if (desktopHover && desktopHover.matches) {
+        closeSubs(item);
+        setSub(item, true);
+      }
     });
     item.addEventListener("mouseleave", function () {
       if (desktopHover && desktopHover.matches) setSub(item, false);
@@ -90,6 +94,7 @@
         item._skipFocusOpen = false;
         return;
       }
+      closeSubs(item);
       setSub(item, true);
     });
     item.addEventListener("focusout", function (e) {

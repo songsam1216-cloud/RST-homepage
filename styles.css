@@ -2025,7 +2025,7 @@ body.no-scroll {
     border-bottom: none;
   }
 
-  /* 모바일: '기업 정보'는 아코디언처럼 눌러서 하위 3개 항목을 펼친다 */
+  /* 모바일: '기업 정보'·'제품'은 아코디언처럼 눌러서 하위 항목을 펼친다 */
   .primary-nav .has-submenu {
     position: static;
   }
@@ -2079,6 +2079,8 @@ body.no-scroll {
     border-bottom: 1px solid rgba(203, 213, 225, .5);
     border-radius: 0;
     font-size: .93rem;
+    line-height: 1.4;
+    white-space: normal;
   }
 
   .primary-nav .nav-submenu li:last-child a {
