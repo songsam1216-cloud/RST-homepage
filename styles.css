@@ -339,6 +339,127 @@ ul, ol {
   color: #fff;
 }
 
+/* 기업 정보 드롭다운 (데스크톱: hover·클릭·포커스로 열림) */
+.primary-nav .has-submenu {
+  position: relative;
+}
+
+.primary-nav .nav-sub-toggle {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 2px;
+  border: 0;
+  background: none;
+  font-family: inherit;
+  font-size: .95rem;
+  font-weight: 600;
+  line-height: inherit;
+  color: var(--ink-2);
+  cursor: pointer;
+  transition: color .15s ease;
+}
+
+.primary-nav .nav-sub-toggle::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--teal);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .2s ease;
+}
+
+.primary-nav .nav-sub-toggle:hover,
+.primary-nav .has-submenu.is-open > .nav-sub-toggle,
+.primary-nav .has-submenu:hover > .nav-sub-toggle {
+  color: var(--navy);
+}
+
+.primary-nav .nav-sub-toggle:hover::after,
+.primary-nav .has-submenu.is-open > .nav-sub-toggle::after,
+.primary-nav .has-submenu:hover > .nav-sub-toggle::after {
+  transform: scaleX(1);
+}
+
+.nav-caret {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-top: -4px;
+  border-right: 1.6px solid currentColor;
+  border-bottom: 1.6px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform .2s ease;
+}
+
+.primary-nav .has-submenu.is-open > .nav-sub-toggle .nav-caret,
+.primary-nav .has-submenu:hover > .nav-sub-toggle .nav-caret {
+  margin-top: 2px;
+  transform: rotate(-135deg);
+}
+
+.primary-nav .nav-submenu {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  z-index: 60;
+  display: none;
+  min-width: 212px;
+  margin: 0;
+  padding: 8px;
+  background: #fff;
+  border: 1px solid var(--line-soft);
+  border-radius: 12px;
+  box-shadow: 0 16px 36px rgba(16, 32, 60, .16);
+  transform: translateX(-50%);
+  list-style: none;
+}
+
+/* 메뉴 버튼과 드롭다운 사이 틈에 마우스가 지나가도 닫히지 않게 하는 연결 띠 */
+.primary-nav .nav-submenu::before {
+  content: "";
+  position: absolute;
+  top: -12px;
+  left: 0;
+  right: 0;
+  height: 12px;
+}
+
+.primary-nav .has-submenu.is-open > .nav-submenu {
+  display: block;
+}
+
+.primary-nav .nav-submenu li {
+  width: 100%;
+}
+
+.primary-nav .nav-submenu a {
+  position: static;
+  display: block;
+  padding: 11px 14px;
+  border-radius: 8px;
+  font-size: .92rem;
+  font-weight: 600;
+  color: var(--ink-2);
+  white-space: nowrap;
+  text-align: left;
+}
+
+.primary-nav .nav-submenu a::after {
+  display: none;
+}
+
+.primary-nav .nav-submenu a:hover,
+.primary-nav .nav-submenu a:focus-visible {
+  background: var(--bg-tint);
+  color: var(--navy);
+}
+
 .nav-toggle {
   display: none;
   flex-direction: column;
@@ -1173,6 +1294,14 @@ ul, ol {
   margin: 0;
 }
 
+.contact-subtitle {
+  margin-bottom: 6px;
+  font-size: .84rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  color: var(--sky);
+}
+
 .contact-info dl > div {
   display: grid;
   grid-template-columns: 76px minmax(0, 1fr);
@@ -1894,6 +2023,66 @@ body.no-scroll {
     margin-top: 12px;
     text-align: center;
     border-bottom: none;
+  }
+
+  /* 모바일: '기업 정보'는 아코디언처럼 눌러서 하위 3개 항목을 펼친다 */
+  .primary-nav .has-submenu {
+    position: static;
+  }
+
+  .primary-nav .nav-sub-toggle {
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+    padding: 14px 2px;
+    border-bottom: 1px solid #eef2f7;
+    font-size: .95rem;
+    text-align: left;
+  }
+
+  .primary-nav .nav-sub-toggle::after {
+    display: none;
+  }
+
+  .nav-caret {
+    width: 7px;
+    height: 7px;
+    margin-top: -4px;
+  }
+
+  .primary-nav .has-submenu.is-open > .nav-sub-toggle .nav-caret {
+    margin-top: 3px;
+  }
+
+  .primary-nav .nav-submenu {
+    position: static;
+    min-width: 0;
+    margin: 0 0 8px;
+    padding: 4px 6px 4px 12px;
+    background: var(--bg-soft);
+    border: 0;
+    border-radius: 8px;
+    box-shadow: none;
+    transform: none;
+  }
+
+  .primary-nav .nav-submenu::before {
+    display: none;
+  }
+
+  .primary-nav .has-submenu.is-open > .nav-submenu {
+    display: block;
+  }
+
+  .primary-nav .nav-submenu a {
+    padding: 12px 12px;
+    border-bottom: 1px solid rgba(203, 213, 225, .5);
+    border-radius: 0;
+    font-size: .93rem;
+  }
+
+  .primary-nav .nav-submenu li:last-child a {
+    border-bottom: 0;
   }
 }
 

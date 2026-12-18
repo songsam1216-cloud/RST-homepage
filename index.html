@@ -126,7 +126,14 @@
       </button>
       <nav class="primary-nav" id="primary-nav" aria-label="주요 메뉴">
         <ul>
-          <li><a href="#about">회사 소개</a></li>
+          <li class="nav-item has-submenu">
+            <button class="nav-sub-toggle" id="navCompanyMenuToggle" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="navCompanyMenu">기업 정보<span class="nav-caret" aria-hidden="true"></span></button>
+            <ul class="nav-submenu" id="navCompanyMenu" aria-labelledby="navCompanyMenuToggle">
+              <li><a href="#about">회사 소개</a></li>
+              <li><a href="#certs">특허 및 인증서</a></li>
+              <li><a href="#contact">오시는 길</a></li>
+            </ul>
+          </li>
           <li><a href="#products">제품</a></li>
           <li><a href="#certs">인증</a></li>
           <li><a href="#delivery">납품실적</a></li>
@@ -1332,8 +1339,9 @@
           </div>
         </div>
         <div class="contact-info">
+          <h3 class="contact-subtitle">오시는 길</h3>
           <dl>
-            <div><dt>주소</dt><dd>부산광역시 사하구 장림로 78-9</dd></div>
+            <div><dt>주소</dt><dd>부산광역시 사하구 장림로 78-9, 2층</dd></div>
             <div><dt>전화</dt><dd><a href="tel:+82512053690">051-205-3690</a></dd></div>
             <div><dt>팩스</dt><dd>051-207-0369</dd></div>
             <div><dt>이메일</dt><dd><a href="mailto:rst@rst1.kr">rst@rst1.kr</a></dd></div>

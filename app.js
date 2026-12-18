@@ -39,6 +39,92 @@
     });
   }
 
+  /* ── 상단 드롭다운 메뉴 (기업 정보) ────────────────────── */
+  var subItems = document.querySelectorAll(".primary-nav .has-submenu");
+  var desktopHover = window.matchMedia
+    ? window.matchMedia("(min-width: 901px) and (hover: hover)")
+    : null;
+
+  function setSub(item, open) {
+    var btn = item.querySelector(".nav-sub-toggle");
+    item.classList.toggle("is-open", open);
+    if (btn) btn.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+
+  function closeSubs(except) {
+    Array.prototype.forEach.call(subItems, function (item) {
+      if (item !== except) setSub(item, false);
+    });
+  }
+
+  Array.prototype.forEach.call(subItems, function (item) {
+    var btn = item.querySelector(".nav-sub-toggle");
+    var sub = item.querySelector(".nav-submenu");
+    if (!btn || !sub) return;
+
+    // 클릭·탭: 열고 닫기 (모바일에서는 아코디언으로 펼쳐진다)
+    btn.addEventListener("click", function (e) {
+      // 마우스를 올리면 이미 열려 있으므로, 데스크톱 마우스 클릭은 열린 상태를 유지한다
+      if (desktopHover && desktopHover.matches && e.detail > 0) {
+        closeSubs(item);
+        setSub(item, true);
+        return;
+      }
+      var willOpen = !item.classList.contains("is-open");
+      closeSubs(item);
+      setSub(item, willOpen);
+    });
+
+    // 데스크톱: 마우스를 올리면 열고 내리면 닫는다
+    item.addEventListener("mouseenter", function () {
+      if (desktopHover && desktopHover.matches) setSub(item, true);
+    });
+    item.addEventListener("mouseleave", function () {
+      if (desktopHover && desktopHover.matches) setSub(item, false);
+    });
+
+    // 데스크톱: 키보드 포커스가 메뉴 안으로 들어오면 열고 빠지면 닫는다
+    item.addEventListener("focusin", function () {
+      if (!(desktopHover && desktopHover.matches)) return;
+      if (item._skipFocusOpen) {
+        item._skipFocusOpen = false;
+        return;
+      }
+      setSub(item, true);
+    });
+    item.addEventListener("focusout", function (e) {
+      if (desktopHover && desktopHover.matches && !item.contains(e.relatedTarget)) {
+        setSub(item, false);
+      }
+    });
+
+    // 하위 항목을 누르면 이동하면서 메뉴를 닫는다
+    sub.addEventListener("click", function (e) {
+      var a = e.target.closest ? e.target.closest("a") : null;
+      if (!a) return;
+      setSub(item, false);
+      if (a.blur) a.blur();
+    });
+  });
+
+  document.addEventListener("click", function (e) {
+    if (!e.target.closest || !e.target.closest(".primary-nav .has-submenu")) closeSubs(null);
+  });
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Escape") return;
+    Array.prototype.forEach.call(subItems, function (item) {
+      if (item.classList.contains("is-open")) {
+        setSub(item, false);
+        var btn = item.querySelector(".nav-sub-toggle");
+        if (btn) {
+          item._skipFocusOpen = true;
+          btn.focus();
+        }
+      }
+    });
+  });
+
   /* ── 스크롤 상태 ─────────────────────────────────────── */
   var ticking = false;
 
