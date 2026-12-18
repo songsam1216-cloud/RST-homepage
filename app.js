@@ -68,6 +68,54 @@
     });
   }
 
+  /* ── 첫 화면 배경 영상 ──────────────────────────────── */
+  var heroVideo = document.querySelector(".hero-media");
+  if (heroVideo) {
+    var reduceMotion = window.matchMedia
+      ? window.matchMedia("(prefers-reduced-motion: reduce)")
+      : null;
+
+    var playHero = function () {
+      heroVideo.muted = true;
+      heroVideo.defaultMuted = true;
+      var p = heroVideo.play();
+      if (p && p.catch) p.catch(function () {});
+    };
+
+    var syncHeroVideo = function () {
+      if (reduceMotion && reduceMotion.matches) {
+        heroVideo.pause();
+        heroVideo.removeAttribute("autoplay");
+        return;
+      }
+      heroVideo.setAttribute("autoplay", "");
+      playHero();
+    };
+
+    syncHeroVideo();
+
+    if (reduceMotion) {
+      if (reduceMotion.addEventListener) reduceMotion.addEventListener("change", syncHeroVideo);
+      else if (reduceMotion.addListener) reduceMotion.addListener(syncHeroVideo);
+    }
+
+    // 첫 화면이 화면 밖으로 벗어나면 잠시 멈춰 배터리를 아끼고, 돌아오면 다시 재생한다.
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(
+        function (entries) {
+          var e = entries[0];
+          if (!e) return;
+          if (e.isIntersecting) {
+            if (!(reduceMotion && reduceMotion.matches) && heroVideo.paused) playHero();
+          } else if (!heroVideo.paused) {
+            heroVideo.pause();
+          }
+        },
+        { threshold: 0 }
+      ).observe(heroVideo);
+    }
+  }
+
   /* ── 인증서 크게 보기 ──────────────────────────────────── */
   var lb = document.getElementById("lightbox");
   var lbImg = document.getElementById("lightboxImg");
